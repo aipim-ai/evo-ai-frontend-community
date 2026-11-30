@@ -107,4 +107,16 @@ describe('HistoryFeed', () => {
     expect(screen.queryByRole('button', { name: 'history.actions.edit' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'history.actions.delete' })).not.toBeInTheDocument();
   });
+
+  it("hides edit and delete on entries the viewer may not change", () => {
+    renderFeed([entry('mine', 0), entry('theirs', 0)], {
+      canModify: e => e.id === 'mine',
+    });
+
+    const mine = screen.getByText('text mine').closest('li') as HTMLElement;
+    const theirs = screen.getByText('text theirs').closest('li') as HTMLElement;
+    expect(within(mine).getByLabelText('history.actions.edit')).toBeInTheDocument();
+    expect(within(theirs).queryByLabelText('history.actions.edit')).not.toBeInTheDocument();
+    expect(within(theirs).queryByLabelText('history.actions.delete')).not.toBeInTheDocument();
+  });
 });

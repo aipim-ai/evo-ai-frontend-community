@@ -26,16 +26,18 @@ interface ContactCostsTabProps {
   contactId: string;
   // Who usually receives the costs: the contact itself when it is a person.
   recipient?: string;
+  // False when the contact is assigned to other agents: then costs are read-only.
+  canWrite?: boolean;
 }
 
 const ALL = 'all';
 
 // Costs sent to the customer: the latest price per product and packaging on
 // top, then every cost sent, like the spreadsheet the sales team kept.
-export default function ContactCostsTab({ contactId, recipient }: ContactCostsTabProps) {
+export default function ContactCostsTab({ contactId, recipient, canWrite = true }: ContactCostsTabProps) {
   const { t, currentLanguage } = useLanguage('contacts');
   const { can, isReady } = usePermissions();
-  const canUpdate = isReady && can('contacts', 'update');
+  const canUpdate = isReady && can('contacts', 'update') && canWrite;
   const { costs, loading, error, reload, create, remove } = useContactCosts(contactId);
   const [formOpen, setFormOpen] = useState(false);
   const [product, setProduct] = useState(ALL);

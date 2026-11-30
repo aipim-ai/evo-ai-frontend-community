@@ -9,6 +9,7 @@ import ContactEventsTab from './ContactEventsTab';
 import ContactEventsErrorBoundary from './ContactEventsErrorBoundary';
 import ContactHistoryTab from './history/ContactHistoryTab';
 import ContactCostsTab from './costs/ContactCostsTab';
+import { useContactAssignees } from '@/hooks/contacts/useContactAssignees';
 import type { Contact, ContactFormData } from '@/types/contacts';
 
 const TABS = ['details', 'history', 'costs', 'events'] as const;
@@ -36,6 +37,8 @@ export default function ContactDetailPage({
   onContactUpdated,
 }: ContactDetailPageProps) {
   const { t } = useLanguage('contacts');
+  // Shared by History and Costs: whether the viewer may write this contact.
+  const assignees = useContactAssignees(contact?.id);
   // The tab lives in the URL (?tab=history) so the priority list can link
   // straight to a contact's history and the back button keeps the tab.
   const [searchParams, setSearchParams] = useSearchParams();
@@ -110,12 +113,13 @@ export default function ContactDetailPage({
               </div>
             </TabsContent>
             <TabsContent value="history" className="mt-0">
-              <ContactHistoryTab contactId={contact.id} />
+              <ContactHistoryTab contactId={contact.id} assignees={assignees} />
             </TabsContent>
             <TabsContent value="costs" className="mt-0">
               <ContactCostsTab
                 contactId={contact.id}
                 recipient={contact.type === 'person' ? contact.name : undefined}
+                canWrite={assignees.canWrite}
               />
             </TabsContent>
             <TabsContent value="events" className="mt-0">

@@ -170,3 +170,25 @@ describe('menuItems — Settings > Atributos Personalizados gating (CRM-166)', (
     expect(isVisible(['custom_attribute_definitions.read', key])).toBe(true);
   });
 });
+
+describe('menuItems — Contacts > Updates is for account owners', () => {
+  const show = (roleKey?: string) =>
+    shouldShowMenuItem(
+      findSubItem('/contacts/updates'),
+      canFrom(['contacts.read']),
+      canAnyFrom(['contacts.read']),
+      canAllFrom(['contacts.read']),
+      roleKey,
+    );
+
+  it('shows to account owners and the installation owner', () => {
+    expect(show('account_owner')).toBe(true);
+    expect(show('super_admin')).toBe(true);
+  });
+
+  it('hides from administrators, agents and users with no role', () => {
+    expect(show('administrator')).toBe(false);
+    expect(show('agent')).toBe(false);
+    expect(show(undefined)).toBe(false);
+  });
+});

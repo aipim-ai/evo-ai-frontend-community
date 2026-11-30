@@ -96,7 +96,8 @@
     },
     "contacts": {
       "list": "Contacts",
-      "scheduledActions": "Actions Programmées"
+      "scheduledActions": "Actions Programmées",
+      "updates": "Mises à jour"
     },
     "agents": {
       "list": "Agents",

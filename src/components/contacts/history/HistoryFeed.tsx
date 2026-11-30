@@ -29,6 +29,8 @@ interface HistoryFeedProps {
   freshId?: string | null;
   canLog: boolean;
   canDelete: boolean;
+  // Whether the viewer may change this entry (its author or an admin).
+  canModify?: (entry: FeedEntry) => boolean;
   onLogOnDay: (day: string) => void;
   onEdit: (noteId: string, content: string) => Promise<void>;
   onDelete: (noteId: string) => Promise<void>;
@@ -39,6 +41,7 @@ export default function HistoryFeed({
   freshId,
   canLog,
   canDelete,
+  canModify = () => true,
   onLogOnDay,
   onEdit,
   onDelete,
@@ -227,7 +230,10 @@ export default function HistoryFeed({
                                 : time}
                             </div>
                           </div>
-                          {entry.noteId && editing?.noteId !== entry.noteId && (canLog || canDelete) && (
+                          {entry.noteId &&
+                            editing?.noteId !== entry.noteId &&
+                            (canLog || canDelete) &&
+                            canModify(entry) && (
                             <div className="flex shrink-0 gap-0.5 opacity-0 transition-opacity focus-within:opacity-100 group-hover/entry:opacity-100">
                               {canLog && (
                                 <button
