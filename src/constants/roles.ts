@@ -17,3 +17,10 @@ export type RoleKey = (typeof ROLE_KEYS)[keyof typeof ROLE_KEYS];
 
 export const isAdminRole = (key: string): boolean =>
   (ADMIN_ROLE_KEYS as readonly string[]).includes(key);
+
+// Who sees the team's contact updates of the day (Contacts > Updates). Mirrors
+// User#account_owner? in the CRM, which guards GET /contacts/updates.
+export const CONTACT_UPDATES_ROLE_KEYS = [ROLE_KEYS.SUPER_ADMIN, ROLE_KEYS.ACCOUNT_OWNER] as const;
+
+export const canSeeContactUpdates = (key?: string | null): boolean =>
+  !!key && (CONTACT_UPDATES_ROLE_KEYS as readonly string[]).includes(key);

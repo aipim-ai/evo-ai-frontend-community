@@ -1,4 +1,5 @@
 import { LucideIcon } from 'lucide-react';
+import { CONTACT_UPDATES_ROLE_KEYS } from '@/constants/roles';
 import {
   User,
   LogOut,
@@ -11,6 +12,7 @@ import {
   PieChart,
   Users2,
   Clock,
+  Newspaper,
   Code,
   MessageCircle,
   LayoutTemplate,
@@ -41,7 +43,8 @@ export interface MenuItem {
   action?: string;
   permissions?: string[];
   requireAll?: boolean;
-  requiredRoleKey?: string;
+  /** Only users with this role key (or one of these keys) see the item. */
+  requiredRoleKey?: string | readonly string[];
   badge?: number;
   /**
    * Click target when the item has a badge. Separate from `href`, which
@@ -58,7 +61,8 @@ export interface SubMenuItem {
   action?: string;
   permissions?: string[];
   requireAll?: boolean;
-  requiredRoleKey?: string;
+  /** Only users with this role key (or one of these keys) see the item. */
+  requiredRoleKey?: string | readonly string[];
 }
 
 export interface ProfileMenuItem {
@@ -100,6 +104,15 @@ export const getCustomerMenuItems = (t: (key: string) => string): MenuItem[] => 
         icon: Contact,
         resource: 'contacts',
         action: 'read',
+      },
+      {
+        // The team's history updates of the day: account owners only.
+        name: t('menu.contacts.updates'),
+        href: '/contacts/updates',
+        icon: Newspaper,
+        resource: 'contacts',
+        action: 'read',
+        requiredRoleKey: CONTACT_UPDATES_ROLE_KEYS,
       },
       {
         name: t('menu.contacts.scheduledActions'),
@@ -363,7 +376,9 @@ export const shouldShowMenuItem = (
 ): boolean => {
   // Verificar role obrigatória
   if (item.requiredRoleKey) {
-    return userRoleKey === item.requiredRoleKey;
+    const keys: readonly string[] =
+      typeof item.requiredRoleKey === 'string' ? [item.requiredRoleKey] : item.requiredRoleKey;
+    return !!userRoleKey && keys.includes(userRoleKey);
   }
 
   // Verificar permissões específicas

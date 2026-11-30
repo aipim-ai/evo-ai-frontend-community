@@ -933,5 +933,66 @@
       "loadError": "Could not load the costs sent."
     },
     "tab": "Costs sent"
+  },
+  "assignees": {
+    "title": "Assigned to",
+    "none": "Nobody — any agent can log history",
+    "readOnly": "Only assignees can log",
+    "manage": "Assign",
+    "search": "Search agent…",
+    "loading": "Loading agents…",
+    "empty": "No agent found",
+    "hint": "With assignees, only they (and admins) log history and costs for this contact.",
+    "error": "Could not save the assignees",
+    "composerLocked": "This contact is assigned to {{names}}. Only assignees can log history."
+  },
+  "updates": {
+    "title": "Updates",
+    "subtitle": "What the team logged in the contacts' history, day by day",
+    "search": "Search contact, text or agent…",
+    "refresh": "Refresh",
+    "loading": "Loading updates…",
+    "loadError": "Could not load the updates.",
+    "noMatch": "No update matches the search.",
+    "truncated": "Showing the latest {{shown}} of {{total}} updates.",
+    "day": {
+      "previous": "Previous day",
+      "next": "Next day",
+      "pick": "Pick a day",
+      "today": "Today",
+      "live": "Refreshes every minute"
+    },
+    "empty": {
+      "title": "No updates",
+      "today": "Nobody has logged anything in the contacts' history today yet.",
+      "day": "Nobody logged anything in the contacts' history on this day."
+    },
+    "stats": {
+      "updates": "updates",
+      "contacts": "contacts",
+      "agents": "agents"
+    },
+    "filter": {
+      "label": "Filter by agent",
+      "all": "Everyone"
+    },
+    "lanes": {
+      "noAuthor": "No author",
+      "summary_one": "{{count}} update · {{contacts}} contact(s)",
+      "summary_other": "{{count}} updates · {{contacts}} contact(s)",
+      "carousel": "Updates by {{name}}"
+    },
+    "carousel": {
+      "previous": "Previous",
+      "next": "Next",
+      "position": "{{index}} of {{total}}"
+    },
+    "card": {
+      "occurredOn": "Happened on {{day}}"
+    },
+    "forbidden": {
+      "title": "Account owners only",
+      "description": "The team's updates are visible only to account owners."
+    }
   }
 }

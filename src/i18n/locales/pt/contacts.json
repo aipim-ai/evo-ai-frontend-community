@@ -933,5 +933,66 @@
       "loadError": "Não foi possível carregar os custos enviados."
     },
     "tab": "Custos enviados"
+  },
+  "assignees": {
+    "title": "Responsáveis",
+    "none": "Ninguém — qualquer agente pode registar no histórico",
+    "readOnly": "Só os responsáveis registam",
+    "manage": "Atribuir",
+    "search": "Procurar agente…",
+    "loading": "Carregando agentes…",
+    "empty": "Nenhum agente encontrado",
+    "hint": "Com responsáveis, só eles (e admins) registam no histórico e nos custos deste contacto.",
+    "error": "Não foi possível salvar os responsáveis",
+    "composerLocked": "Este contacto está atribuído a {{names}}. Só os responsáveis podem registar no histórico."
+  },
+  "updates": {
+    "title": "Atualizações",
+    "subtitle": "O que a equipa registou no histórico dos contactos, dia a dia",
+    "search": "Procurar contacto, texto ou agente…",
+    "refresh": "Atualizar",
+    "loading": "Carregando atualizações…",
+    "loadError": "Não foi possível carregar as atualizações.",
+    "noMatch": "Nenhuma atualização corresponde à busca.",
+    "truncated": "Mostrando as {{shown}} mais recentes de {{total}} atualizações.",
+    "day": {
+      "previous": "Dia anterior",
+      "next": "Próximo dia",
+      "pick": "Escolher dia",
+      "today": "Hoje",
+      "live": "Atualiza sozinho a cada minuto"
+    },
+    "empty": {
+      "title": "Nenhuma atualização",
+      "today": "Ninguém registou nada no histórico dos contactos hoje ainda.",
+      "day": "Ninguém registou nada no histórico dos contactos neste dia."
+    },
+    "stats": {
+      "updates": "atualizações",
+      "contacts": "contactos",
+      "agents": "agentes"
+    },
+    "filter": {
+      "label": "Filtrar por agente",
+      "all": "Todos"
+    },
+    "lanes": {
+      "noAuthor": "Sem autor",
+      "summary_one": "{{count}} atualização · {{contacts}} contacto(s)",
+      "summary_other": "{{count}} atualizações · {{contacts}} contacto(s)",
+      "carousel": "Atualizações de {{name}}"
+    },
+    "carousel": {
+      "previous": "Anteriores",
+      "next": "Próximas",
+      "position": "{{index}} de {{total}}"
+    },
+    "card": {
+      "occurredOn": "Aconteceu em {{day}}"
+    },
+    "forbidden": {
+      "title": "Só para account owners",
+      "description": "As atualizações da equipa ficam visíveis apenas para quem é dono da conta."
+    }
   }
 }

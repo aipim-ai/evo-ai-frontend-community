@@ -925,5 +925,66 @@
       "loadError": "Impossible de charger les coûts envoyés."
     },
     "tab": "Coûts envoyés"
+  },
+  "assignees": {
+    "title": "Responsables",
+    "none": "Personne — tout agent peut écrire dans l'historique",
+    "readOnly": "Seuls les responsables écrivent",
+    "manage": "Assigner",
+    "search": "Rechercher un agent…",
+    "loading": "Chargement des agents…",
+    "empty": "Aucun agent trouvé",
+    "hint": "Avec des responsables, seuls eux (et les admins) écrivent dans l'historique et les coûts de ce contact.",
+    "error": "Impossible d'enregistrer les responsables",
+    "composerLocked": "Ce contact est assigné à {{names}}. Seuls les responsables peuvent écrire dans l'historique."
+  },
+  "updates": {
+    "title": "Mises à jour",
+    "subtitle": "Ce que l'équipe a noté dans l'historique des contacts, jour après jour",
+    "search": "Rechercher un contact, un texte ou un agent…",
+    "refresh": "Actualiser",
+    "loading": "Chargement des mises à jour…",
+    "loadError": "Impossible de charger les mises à jour.",
+    "noMatch": "Aucune mise à jour ne correspond à la recherche.",
+    "truncated": "Affichage des {{shown}} plus récentes sur {{total}} mises à jour.",
+    "day": {
+      "previous": "Jour précédent",
+      "next": "Jour suivant",
+      "pick": "Choisir un jour",
+      "today": "Aujourd'hui",
+      "live": "Actualisé chaque minute"
+    },
+    "empty": {
+      "title": "Aucune mise à jour",
+      "today": "Personne n'a encore rien noté dans l'historique des contacts aujourd'hui.",
+      "day": "Personne n'a rien noté dans l'historique des contacts ce jour-là."
+    },
+    "stats": {
+      "updates": "mises à jour",
+      "contacts": "contacts",
+      "agents": "agents"
+    },
+    "filter": {
+      "label": "Filtrer par agent",
+      "all": "Tous"
+    },
+    "lanes": {
+      "noAuthor": "Sans auteur",
+      "summary_one": "{{count}} mise à jour · {{contacts}} contact(s)",
+      "summary_other": "{{count}} mises à jour · {{contacts}} contact(s)",
+      "carousel": "Mises à jour de {{name}}"
+    },
+    "carousel": {
+      "previous": "Précédentes",
+      "next": "Suivantes",
+      "position": "{{index}} sur {{total}}"
+    },
+    "card": {
+      "occurredOn": "Survenu le {{day}}"
+    },
+    "forbidden": {
+      "title": "Réservé aux propriétaires du compte",
+      "description": "Les mises à jour de l'équipe ne sont visibles que par les propriétaires du compte."
+    }
   }
 }

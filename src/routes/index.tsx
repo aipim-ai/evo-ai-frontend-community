@@ -40,6 +40,7 @@ import Tools from '@/pages/Customer/Agents/Tools';
 import CustomTools from '@/pages/Customer/Agents/CustomTools';
 import Contacts from '@/pages/Customer/Contacts';
 import ScheduledActions from '@/pages/Customer/Contacts/ScheduledActions';
+import ContactUpdates from '@/pages/Customer/Contacts/ContactUpdates';
 import { Channels, ChannelSettings, NewChannel } from '@/pages/Customer/Channels';
 const ChatPage = React.lazy(() => import('@/pages/Customer/Chat/ChatPage'));
 
@@ -425,6 +426,21 @@ const AppRouter = () => {
                   <MainLayout>
                     <PermissionRoute resource="contacts" action="read">
                       <Contacts />
+                    </PermissionRoute>
+                  </MainLayout>
+                </CustomerRoute>
+              </PrivateRoute>
+            }
+          />
+
+          <Route
+            path="/contacts/updates"
+            element={
+              <PrivateRoute>
+                <CustomerRoute>
+                  <MainLayout>
+                    <PermissionRoute resource="contacts" action="read">
+                      <ContactUpdates />
                     </PermissionRoute>
                   </MainLayout>
                 </CustomerRoute>

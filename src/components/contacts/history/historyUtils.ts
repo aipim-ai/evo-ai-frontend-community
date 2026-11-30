@@ -93,6 +93,8 @@ export interface FeedEntry {
   kind: FeedKind;
   text: string;
   author?: string;
+  // Who wrote the note: only they (or an admin) may edit or delete it.
+  authorId?: string;
   at: Date;
 }
 
@@ -105,6 +107,7 @@ export function buildFeed(entries: ContactNote[], completedTasks: ContactTask[])
     kind: note.kind ?? 'note',
     text: note.content,
     author: note.user?.name,
+    authorId: note.user?.id,
     at: new Date(note.occurred_at ?? note.created_at),
   }));
   const done = completedTasks.map<FeedEntry>(task => ({

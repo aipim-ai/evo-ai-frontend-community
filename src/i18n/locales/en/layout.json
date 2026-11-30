@@ -96,7 +96,8 @@
     },
     "contacts": {
       "list": "Contacts",
-      "scheduledActions": "Scheduled Actions"
+      "scheduledActions": "Scheduled Actions",
+      "updates": "Updates"
     },
     "agents": {
       "list": "AI Agents",

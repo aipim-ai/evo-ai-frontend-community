@@ -925,5 +925,66 @@
       "loadError": "Impossibile caricare i costi inviati."
     },
     "tab": "Costi inviati"
+  },
+  "assignees": {
+    "title": "Responsabili",
+    "none": "Nessuno — qualsiasi agente può scrivere nello storico",
+    "readOnly": "Solo i responsabili scrivono",
+    "manage": "Assegna",
+    "search": "Cerca agente…",
+    "loading": "Caricamento agenti…",
+    "empty": "Nessun agente trovato",
+    "hint": "Con dei responsabili, solo loro (e gli admin) scrivono nello storico e nei costi di questo contatto.",
+    "error": "Impossibile salvare i responsabili",
+    "composerLocked": "Questo contatto è assegnato a {{names}}. Solo i responsabili possono scrivere nello storico."
+  },
+  "updates": {
+    "title": "Aggiornamenti",
+    "subtitle": "Cosa ha registrato il team nello storico dei contatti, giorno per giorno",
+    "search": "Cerca contatto, testo o agente…",
+    "refresh": "Aggiorna",
+    "loading": "Caricamento aggiornamenti…",
+    "loadError": "Impossibile caricare gli aggiornamenti.",
+    "noMatch": "Nessun aggiornamento corrisponde alla ricerca.",
+    "truncated": "Mostrati i {{shown}} più recenti su {{total}} aggiornamenti.",
+    "day": {
+      "previous": "Giorno precedente",
+      "next": "Giorno successivo",
+      "pick": "Scegli un giorno",
+      "today": "Oggi",
+      "live": "Si aggiorna ogni minuto"
+    },
+    "empty": {
+      "title": "Nessun aggiornamento",
+      "today": "Nessuno ha ancora registrato nulla nello storico dei contatti oggi.",
+      "day": "Nessuno ha registrato nulla nello storico dei contatti in questo giorno."
+    },
+    "stats": {
+      "updates": "aggiornamenti",
+      "contacts": "contatti",
+      "agents": "agenti"
+    },
+    "filter": {
+      "label": "Filtra per agente",
+      "all": "Tutti"
+    },
+    "lanes": {
+      "noAuthor": "Senza autore",
+      "summary_one": "{{count}} aggiornamento · {{contacts}} contatto/i",
+      "summary_other": "{{count}} aggiornamenti · {{contacts}} contatto/i",
+      "carousel": "Aggiornamenti di {{name}}"
+    },
+    "carousel": {
+      "previous": "Precedenti",
+      "next": "Successivi",
+      "position": "{{index}} di {{total}}"
+    },
+    "card": {
+      "occurredOn": "Avvenuto il {{day}}"
+    },
+    "forbidden": {
+      "title": "Solo per gli account owner",
+      "description": "Gli aggiornamenti del team sono visibili solo ai proprietari dell'account."
+    }
   }
 }
