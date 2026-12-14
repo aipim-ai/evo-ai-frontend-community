@@ -223,6 +223,7 @@ export default function EditItemModal({
   };
 
   const displayName = getItemDisplayName();
+  const displayId = `#${getItemDisplayId()}`;
   const currentStage = stages.find(s => String(s.id) === String(selectedStageId));
 
   // Tab pill: active = primary-tinted; inactive = subtle muted.
@@ -238,7 +239,10 @@ export default function EditItemModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-[620px] w-full max-h-[92vh] p-0 gap-0 rounded-[18px] overflow-hidden">
+      <DialogContent
+        showCloseButton={false}
+        className="max-w-[620px] w-full max-h-[92vh] grid-cols-1 p-0 gap-0 rounded-[18px] overflow-hidden"
+      >
         <DialogTitle className="sr-only">{t('editItem.title')}</DialogTitle>
 
         {/* Custom header */}
@@ -251,8 +255,10 @@ export default function EditItemModal({
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <h2 className="text-lg font-bold text-foreground truncate">{displayName}</h2>
-              <span className="text-[13px] text-muted-foreground shrink-0">#{getItemDisplayId()}</span>
+              <h2 className="text-lg font-bold text-foreground truncate" title={displayName}>{displayName}</h2>
+              <span className="max-w-[45%] shrink-0 truncate text-[13px] text-muted-foreground" title={displayId}>
+                {displayId}
+              </span>
             </div>
             {currentStage && (
               <div className="flex items-center gap-1.5 mt-1">
@@ -271,16 +277,17 @@ export default function EditItemModal({
               <button
                 type="button"
                 onClick={() => onSchedule(item)}
+                title={t('editItem.scheduleAction')}
                 className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-muted text-[13px] font-semibold text-foreground hover:bg-muted/80 transition-colors"
               >
                 <Clock className="w-3.5 h-3.5" />
-                {t('editItem.scheduleAction')}
+                <span className="max-[480px]:sr-only">{t('editItem.scheduleAction')}</span>
               </button>
             )}
             <button
               type="button"
               onClick={() => onOpenChange(false)}
-              aria-label={t('editItem.cancel')}
+              aria-label={t('common:close')}
               className="w-8 h-8 rounded-lg flex items-center justify-center text-muted-foreground hover:bg-muted transition-colors"
             >
               <X className="w-5 h-5" />
@@ -290,7 +297,7 @@ export default function EditItemModal({
 
         <Tabs value={activeTab} onValueChange={v => setActiveTab(v as TabKey)} className="w-full">
           {/* Tab pills */}
-          <div className="flex items-center gap-2 px-6 pt-4">
+          <div className="flex items-center gap-2 overflow-x-auto px-6 pt-4">
             <button type="button" className={tabPill('details')} onClick={() => setActiveTab('details')}>
               <FileText className="w-[15px] h-[15px]" />
               {t('editItem.tabs.details')}
