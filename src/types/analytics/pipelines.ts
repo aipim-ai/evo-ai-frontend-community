@@ -2,11 +2,13 @@ import type { PaginatedResponse, StandardResponse, PaginationMeta } from '@/type
 import type { Contact } from '@/types/contacts';
 
 export type StageAutomationTrigger =
+  | 'stage_entered'
   | 'label_added'
   | 'conversation_status_changed'
   | 'custom_attribute_updated'
   | 'inactivity';
 export type StageAutomationAction =
+  | 'copy_to_pipeline'
   | 'move_to_stage'
   | 'move_to_pipeline'
   | 'assign_agent'
@@ -239,6 +241,7 @@ export interface PipelineStats {
 }
 
 export interface PipelineItem {
+  linked_cards?: { id: string; pipeline_id: string; name: string; completed: boolean }[];
   id: string;
   item_id: string; // conversation_id or contact_id
   type: 'conversation' | 'contact';

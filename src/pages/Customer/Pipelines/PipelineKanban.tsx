@@ -225,6 +225,22 @@ export default function PipelineKanban() {
     loadAllPipelines();
   }, [loadPipelineData, loadAllPipelines]);
 
+  useEffect(() => {
+    const cardId = searchParams.get('card');
+    if (!cardId || pipeline?.id !== pipelineId || loading) return;
+
+    const card = stages.flatMap(stage => stage.items ?? []).find(item => item.id === cardId);
+    if (card) {
+      setItemToEdit(card);
+      setShowEditItemModal(true);
+    } else {
+      toast.error(t('kanban.messages.loadDataError'));
+    }
+    const next = new URLSearchParams(searchParams);
+    next.delete('card');
+    setSearchParams(next, { replace: true });
+  }, [loading, pipeline, pipelineId, searchParams, setSearchParams, stages, t]);
+
   // Handle pipeline change
   const handlePipelineChange = (newPipelineId: string) => {
     if (newPipelineId !== pipelineId) {

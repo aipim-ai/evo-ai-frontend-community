@@ -288,6 +288,8 @@
     "duplicate": "Duplicar Pipeline"
   },
   "editItem": {
+    "closedLinkedCard": "Card vinculado encerrado",
+    "linkedCard": "Abrir card vinculado",
     "title": "Editar Item no Pipeline",
     "description": "Detalhes do item",
     "unknownUser": "Usuário Desconhecido",
@@ -426,6 +428,7 @@
       }
     },
     "triggers": {
+      "stage_entered": "Card movido para esta etapa",
       "label_added": "Etiqueta adicionada",
       "conversation_status_changed": "Status da conversa alterado",
       "custom_attribute_updated": "Atributo personalizado atualizado",
@@ -433,6 +436,7 @@
     },
     "actions": {
       "move_to_stage": "Mover para etapa",
+      "copy_to_pipeline": "Copiar card para outro pipeline",
       "move_to_pipeline": "Mover para outro pipeline",
       "assign_agent": "Atribuir agente",
       "apply_label": "Aplicar etiqueta",
