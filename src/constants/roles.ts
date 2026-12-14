@@ -24,3 +24,9 @@ export const CONTACT_UPDATES_ROLE_KEYS = [ROLE_KEYS.SUPER_ADMIN, ROLE_KEYS.ACCOU
 
 export const canSeeContactUpdates = (key?: string | null): boolean =>
   !!key && (CONTACT_UPDATES_ROLE_KEYS as readonly string[]).includes(key);
+
+// Who sees the Dashboard (menu item and /dashboard route): everyone but agents.
+export const DASHBOARD_ROLE_KEYS = ADMIN_ROLE_KEYS;
+
+export const canSeeDashboard = (key?: string | null): boolean =>
+  !!key && (DASHBOARD_ROLE_KEYS as readonly string[]).includes(key);

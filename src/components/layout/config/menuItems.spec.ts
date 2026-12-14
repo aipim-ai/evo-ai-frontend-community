@@ -6,15 +6,28 @@ import {
 } from './menuItems';
 
 // EVO-2071 AC7: `dashboard.read` is not a catalog resource (it lives in the auth
-// BASIC_READ_PERMISSIONS). Gating the menu on it made `can()` deny for everyone,
-// hiding the Dashboard from all users. The gate is removed — Dashboard is a
-// top-level item, so locate it directly, not via findSubItem.
-describe('menuItems — Dashboard orphan gate removed (EVO-2071 AC7)', () => {
-  it('exposes Dashboard with no resource/action gate (always visible to authenticated users)', () => {
-    const dashboard = getCustomerMenuItems(t).find(i => i.href === '/dashboard');
-    expect(dashboard).toBeDefined();
-    expect(dashboard?.resource).toBeUndefined();
-    expect(dashboard?.action).toBeUndefined();
+// BASIC_READ_PERMISSIONS), so gating the menu on it made `can()` deny for
+// everyone. The Dashboard is gated by role instead: hidden from agents.
+describe('menuItems — Dashboard is hidden from agents', () => {
+  const dashboard = () => getCustomerMenuItems(t).find(i => i.href === '/dashboard')!;
+  const show = (roleKey?: string) =>
+    shouldShowMenuItem(dashboard(), () => false, () => false, () => false, roleKey);
+
+  it('has no resource/action gate', () => {
+    expect(dashboard()).toBeDefined();
+    expect(dashboard().resource).toBeUndefined();
+    expect(dashboard().action).toBeUndefined();
+  });
+
+  it('shows to super admins, account owners and administrators', () => {
+    expect(show('super_admin')).toBe(true);
+    expect(show('account_owner')).toBe(true);
+    expect(show('administrator')).toBe(true);
+  });
+
+  it('hides from agents and users with no role', () => {
+    expect(show('agent')).toBe(false);
+    expect(show(undefined)).toBe(false);
   });
 });
 

@@ -1,5 +1,5 @@
 import { LucideIcon } from 'lucide-react';
-import { CONTACT_UPDATES_ROLE_KEYS } from '@/constants/roles';
+import { CONTACT_UPDATES_ROLE_KEYS, DASHBOARD_ROLE_KEYS } from '@/constants/roles';
 import {
   User,
   LogOut,
@@ -75,13 +75,13 @@ export interface ProfileMenuItem {
 export const getCustomerMenuItems = (t: (key: string) => string): MenuItem[] => [
   {
     // `dashboard.read` is not a catalog resource — it lives in the auth
-    // BASIC_READ_PERMISSIONS (every authenticated user holds it, it is the
-    // landing page). Gating on it made `can()` deny for everyone (a key outside
-    // the catalog is invalid), hiding the Dashboard from all users. No gate:
-    // always visible to authenticated users (EVO-2071 AC7).
+    // BASIC_READ_PERMISSIONS (every authenticated user holds it). Gating on it
+    // made `can()` deny for everyone (a key outside the catalog is invalid), so
+    // the gate is by role: hidden from agents.
     name: t('menu.customer.dashboard'),
     href: '/dashboard',
     icon: PieChart,
+    requiredRoleKey: DASHBOARD_ROLE_KEYS,
   },
   {
     name: t('menu.customer.conversations'),
