@@ -31,6 +31,7 @@ import FormPage from '@/pages/Public/Form/FormPage';
 
 // Páginas customer
 import Dashboard from '@/pages/Customer/Dashboard';
+import DashboardRoute from './DashboardRoute';
 import Agents from '@/pages/Customer/Agents';
 import AgentsIndexRedirect from '@/components/agents/AgentsIndexRedirect';
 import AgentEditPage from '@/pages/Customer/Agents/Agent/AgentEditPage';
@@ -1412,9 +1413,11 @@ const AppRouter = () => {
                   <MainLayout>
                     {/* No PermissionRoute: `dashboard.read` is a basic auth read,
                         not a catalog resource, so `can('dashboard','read')` denies
-                        for everyone. Dashboard is the landing page — always visible
-                        to authenticated users (EVO-2071 AC7). */}
-                    <Dashboard />
+                        for everyone. Gated by role instead: agents are sent to
+                        Conversations. */}
+                    <DashboardRoute>
+                      <Dashboard />
+                    </DashboardRoute>
                   </MainLayout>
                 </CustomerRoute>
               </PrivateRoute>
