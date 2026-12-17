@@ -178,3 +178,34 @@ describe('StageAutomationRules — send_template with pending templates', () => 
     expect(screen.queryByText('stageAutomation.noTemplatesHint')).toBeNull();
   });
 });
+
+it('configures a copy on stage entry and excludes the current pipeline', async () => {
+  const user = userEvent.setup();
+  const onChange = vi.fn();
+  function Editor() {
+    const [rules, setRules] = useState([inactivityRule(30)]);
+    return (
+      <StageAutomationRules
+        rules={rules}
+        onChange={next => { setRules(next); onChange(next); }}
+        currentPipelineId="source"
+        pipelines={[
+          { id: 'source', name: 'Prospecção', stages: [] },
+          { id: 'target', name: 'Projetos', stages: [{ id: 'needs', name: 'Necessidade levantada' }] },
+        ]}
+      />
+    );
+  }
+  render(<Editor />);
+  await user.click(screen.getAllByRole('combobox')[0]);
+  await user.click(screen.getByRole('option', { name: 'stageAutomation.triggers.stage_entered' }));
+  expect(screen.getByText('stageAutomation.actions.copy_to_pipeline')).toBeTruthy();
+  await user.click(screen.getAllByRole('combobox')[1]);
+  expect(screen.queryByRole('option', { name: 'Prospecção' })).toBeNull();
+  await user.click(screen.getByRole('option', { name: 'Projetos' }));
+  await user.click(screen.getAllByRole('combobox')[2]);
+  await user.click(screen.getByRole('option', { name: 'Necessidade levantada' }));
+  expect(onChange).toHaveBeenLastCalledWith([expect.objectContaining({
+    trigger: 'stage_entered', action: 'copy_to_pipeline', action_value: 'target:needs',
+  })]);
+});

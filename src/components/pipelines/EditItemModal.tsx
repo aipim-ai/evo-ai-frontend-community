@@ -361,6 +361,24 @@ export default function EditItemModal({
 
                   <div className="h-px bg-border/70" />
 
+                  {item.linked_cards?.map(card =>
+                    card.completed ? (
+                      <span key={card.id} className="block text-sm text-muted-foreground">
+                        {t('editItem.closedLinkedCard')} · {card.name} #{card.id}
+                      </span>
+                    ) : (
+                      <a
+                        key={card.id}
+                        className="block text-sm font-medium text-primary underline underline-offset-4"
+                        href={`/pipelines/${card.pipeline_id}?card=${card.id}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t('editItem.linkedCard')} · {card.name} ↗
+                      </a>
+                    ),
+                  )}
+
                   <div className="grid gap-2">
                     <Label className="text-[12.5px] font-bold uppercase tracking-wide text-muted-foreground">
                       {t('editItem.notes')}

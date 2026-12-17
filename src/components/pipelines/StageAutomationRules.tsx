@@ -185,7 +185,7 @@ export default function StageAutomationRules({
   };
 
   const renderTriggerValue = (rule: StageAutomationRule, index: number) => {
-    if (rule.trigger === 'custom_attribute_updated') return null;
+    if (rule.trigger === 'custom_attribute_updated' || rule.trigger === 'stage_entered') return null;
 
     if (rule.trigger === 'inactivity') {
       const iv = asInactivityValue(rule.trigger_value);
@@ -341,7 +341,7 @@ export default function StageAutomationRules({
       );
     }
 
-    if (rule.action === 'move_to_pipeline') {
+    if (rule.action === 'move_to_pipeline' || rule.action === 'copy_to_pipeline') {
       const [selectedPipelineId, selectedStageId] = (rule.action_value || '').split(':');
       const otherPipelines = pipelines.filter(p => p.id !== currentPipelineId);
       const selectedPipeline = otherPipelines.find(p => p.id === selectedPipelineId);
@@ -617,6 +617,11 @@ export default function StageAutomationRules({
                     const trigger = v as StageAutomationTrigger;
                     updateRule(index, {
                       trigger,
+                      ...(trigger === 'stage_entered'
+                        ? { action: 'copy_to_pipeline' as const, action_value: '' }
+                        : rule.action === 'copy_to_pipeline'
+                          ? { action: 'move_to_stage' as const, action_value: '' }
+                          : {}),
                       trigger_value:
                         trigger === 'inactivity'
                           ? { minutes: DEFAULT_INACTIVITY_MINUTES, base: 'no_customer_reply' }
@@ -629,6 +634,12 @@ export default function StageAutomationRules({
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
+                    <SelectItem
+                      value="stage_entered"
+                      disabled={rules.some((other, i) => i !== index && other.trigger === 'stage_entered')}
+                    >
+                      {t('stageAutomation.triggers.stage_entered')}
+                    </SelectItem>
                     <SelectItem value="label_added">{t('stageAutomation.triggers.label_added')}</SelectItem>
                     <SelectItem value="conversation_status_changed">{t('stageAutomation.triggers.conversation_status_changed')}</SelectItem>
                     <SelectItem value="custom_attribute_updated">{t('stageAutomation.triggers.custom_attribute_updated')}</SelectItem>
@@ -642,25 +653,29 @@ export default function StageAutomationRules({
             <div className="space-y-2">
               <p className="text-xs text-muted-foreground font-medium">{t('stageAutomation.then')}</p>
               <div className="flex gap-2">
-                <Select
-                  value={rule.action}
-                  onValueChange={v => updateRule(index, { action: v as StageAutomationAction, action_value: '' })}
-                  disabled={disabled}
-                >
-                  <SelectTrigger className="w-[200px]">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="move_to_stage">{t('stageAutomation.actions.move_to_stage')}</SelectItem>
-                    <SelectItem value="move_to_pipeline">{t('stageAutomation.actions.move_to_pipeline')}</SelectItem>
-                    <SelectItem value="assign_agent">{t('stageAutomation.actions.assign_agent')}</SelectItem>
-                    <SelectItem value="apply_label">{t('stageAutomation.actions.apply_label')}</SelectItem>
-                    <SelectItem value="send_ai_message">{t('stageAutomation.actions.send_ai_message')}</SelectItem>
-                    <SelectItem value="send_direct_message">{t('stageAutomation.actions.send_direct_message')}</SelectItem>
-                    <SelectItem value="send_template">{t('stageAutomation.actions.send_template')}</SelectItem>
-                    <SelectItem value="finalize">{t('stageAutomation.actions.finalize')}</SelectItem>
-                  </SelectContent>
-                </Select>
+                {rule.trigger === 'stage_entered' ? (
+                  <p className="w-[200px] self-center text-sm">{t('stageAutomation.actions.copy_to_pipeline')}</p>
+                ) : (
+                  <Select
+                    value={rule.action}
+                    onValueChange={v => updateRule(index, { action: v as StageAutomationAction, action_value: '' })}
+                    disabled={disabled}
+                  >
+                    <SelectTrigger className="w-[200px]">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="move_to_stage">{t('stageAutomation.actions.move_to_stage')}</SelectItem>
+                      <SelectItem value="move_to_pipeline">{t('stageAutomation.actions.move_to_pipeline')}</SelectItem>
+                      <SelectItem value="assign_agent">{t('stageAutomation.actions.assign_agent')}</SelectItem>
+                      <SelectItem value="apply_label">{t('stageAutomation.actions.apply_label')}</SelectItem>
+                      <SelectItem value="send_ai_message">{t('stageAutomation.actions.send_ai_message')}</SelectItem>
+                      <SelectItem value="send_direct_message">{t('stageAutomation.actions.send_direct_message')}</SelectItem>
+                      <SelectItem value="send_template">{t('stageAutomation.actions.send_template')}</SelectItem>
+                      <SelectItem value="finalize">{t('stageAutomation.actions.finalize')}</SelectItem>
+                    </SelectContent>
+                  </Select>
+                )}
                 {renderActionValue(rule, index)}
               </div>
             </div>

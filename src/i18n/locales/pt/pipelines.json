@@ -282,6 +282,8 @@
     "duplicate": "Duplicar Pipeline"
   },
   "editItem": {
+    "closedLinkedCard": "Cartão vinculado encerrado",
+    "linkedCard": "Abrir cartão vinculado",
     "title": "Editar Item no Pipeline",
     "description": "Detalhes do item",
     "unknownUser": "Usuário Desconhecido",
@@ -404,6 +406,7 @@
     "directMessagePlaceholder": "Mensagem a enviar...",
     "finalizeMessagePlaceholder": "Mensagem de encerramento (opcional)...",
     "triggers": {
+      "stage_entered": "Cartão movido para esta etapa",
       "label_added": "Etiqueta adicionada",
       "conversation_status_changed": "Estado da conversa alterado",
       "custom_attribute_updated": "Atributo personalizado atualizado",
@@ -411,6 +414,7 @@
     },
     "actions": {
       "move_to_stage": "Mover para etapa",
+      "copy_to_pipeline": "Copiar cartão para outro pipeline",
       "move_to_pipeline": "Mover para outro pipeline",
       "assign_agent": "Atribuir agente",
       "apply_label": "Aplicar etiqueta",

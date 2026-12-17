@@ -255,6 +255,8 @@
     "duplicate": "Dupliquer le Pipeline"
   },
   "editItem": {
+    "closedLinkedCard": "Fiche liée clôturée",
+    "linkedCard": "Ouvrir la fiche liée",
     "title": "Éditer l'Élément dans le Pipeline",
     "description": "Détails de l'élément",
     "unknownUser": "Utilisateur Inconnu",
@@ -378,6 +380,7 @@
     "directMessagePlaceholder": "Message à envoyer...",
     "finalizeMessagePlaceholder": "Message de clôture (facultatif)...",
     "triggers": {
+      "stage_entered": "Fiche déplacée vers cette étape",
       "label_added": "Étiquette ajoutée",
       "conversation_status_changed": "Statut de conversation modifié",
       "custom_attribute_updated": "Attribut personnalisé mis à jour",
@@ -385,6 +388,7 @@
     },
     "actions": {
       "move_to_stage": "Déplacer vers l'étape",
+      "copy_to_pipeline": "Copier la fiche dans un autre pipeline",
       "move_to_pipeline": "Déplacer vers un autre pipeline",
       "assign_agent": "Assigner un agent",
       "apply_label": "Appliquer une étiquette",

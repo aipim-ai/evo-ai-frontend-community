@@ -158,7 +158,7 @@ export default function EditStageModal({
       try {
         const list = await pipelinesService.getPipelines();
         const pipelinesArray =
-          (list as { data?: { id: string; name: string }[] } | null)?.data ?? [];
+          (list.data ?? []).filter(pipeline => pipeline.is_active !== false);
         if (pipelinesArray.length === 0) {
           if (!cancelled) setPipelinesWithStages([]);
           return;
@@ -274,7 +274,9 @@ export default function EditStageModal({
     });
   };
 
-  const canSubmit = name.trim().length > 0;
+  const canSubmit = name.trim().length > 0 && automationRules.every(rule =>
+    rule.action !== 'copy_to_pipeline' || /^[^:]+:[^:]+$/.test(rule.action_value),
+  );
 
   if (!stage) return null;
 
